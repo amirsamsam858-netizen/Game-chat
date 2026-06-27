@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گیم چت | Game Chat Premium</title>
+    <style>
+        /* تنظیمات پایه و فونت */
+        :root {
+            --primary-blue: #007AFF; /* آبی اپل/مدرن */
+            --deep-blue: #003366;
+            --light-blue: #eef6ff;
+            --pure-white: #ffffff;
+            --soft-gray: #f5f7fa;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-gray);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* هدر پیشرفته */
+        header {
+            background: var(--pure-white);
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 122, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            color: var(--primary-blue);
+            letter-spacing: -1px;
+            font-weight: 800;
+        }
+
+        /* منوی ناوبری شفاف و مدرن */
+        nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px); /* افکت شیشه‌ای */
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 122, 255, 0.1);
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* خط زیر منو هنگام هاور */
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* کانتینر اصلی */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: var(--pure-white);
+            margin-bottom: 40px;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: var(--deep-blue);
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: "";
+            width: 6px;
+            height: 30px;
+            background: var(--primary-blue);
+            margin-left: 15px;
+            border-radius: 10px;
+        }
+
+        /* استایل بخش اخبار - کارت‌های سفید و تمیز */
+        .news-card {
+            border-right: 2px solid var(--light-blue);
+            padding: 15px 25px;
+            margin-bottom: 20px;
+            background: var(--soft-gray);
+            border-radius: 0 15px 15px 0;
+            transition: 0.3s;
+        }
+
+        .news-card:hover {
+            border-right-color: var(--primary-blue);
+            background: var(--light-blue);
+        }
+
+        .news-date {
+            font-size: 0.8rem;
+            color: var(--primary-blue);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .news-text {
+            margin: 0;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        /* استایل بخش دانلود - دکمه‌های حرفه‌ای */
+        .download-area {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-premium {
+            background: var(--primary-blue);
+            color: white;
+            padding: 16px 30px;
+            text-decoration: none;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.25);
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .btn-premium:hover {
+            background: var(--deep-blue);
+            transform: scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 122, 255, 0.4);
+        }
+
+        /* بخش درباره ما */
+        .about-box {
+            font-size: 1.4rem;
+            text-align: center;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.2rem; }
+            section { padding: 25px; }
+            nav a { margin: 0 10px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>گیم چت</h1>
+    </header>
+
+    <nav>
+        <a href="#news">اخبار</a>
+        <a href="#download">دانلود</a>
+        <a href="#about">درباره</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- بخش اخبار -->
+        <section id="news">
+            <h2>اخبار جدید</h2>
+            
+            <!-- برای اضافه کردن خبر جدید: این بلوک را کپی و زیر آن پیست کنید -->
+            <div class="news-card">
+                <span class="news-date">۲۷ خرداد ۱۴۰۵</span>
+                <p class="news-text">نسخه جدید زیرساخت گیم چت با تکنولوژی‌های پیشرفته فعال شد.</p>
+            </div>
+
+            <div class="news-card">
+                <span class="news-date">۲۵ خرداد ۱۴۰۵</span>
+                <p class="news-text"<ب<هبود سرعت سرور <//p>
+            </div>
+            <!-- پایان بخش اخبار -->
+
+        </section>
+
+        <!-- بخش دانلود -->
+        <section id="download">
+            <h2>دانلود</h2>
+            <div class="download-area">
+                <!-- برای اضافه کردن دکمه جدید: فقط خط زیر را کپی و اینجا پیست کنید -->
+                <a href="https://cdn.imgurl.ir/uploads/649602_game_chat-1.0.zip" class="btn-premium" target="_blank">دانلود آخرین نسخه اپلیکیشن</a>
+                <!-- پایان بخش دانلود -->
+            </div>
+        </section>
+
+        <!-- بخش درباره ما -->
+        <section id="about">
+            <h2>درباره ما</h2>
+            <div class="about-box">
+                تیم FM
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy;2026 گیم  چت | طراحی شده با گیت هاب
+    </footer>
+
+</body>
+</html>
